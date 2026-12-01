@@ -33,17 +33,18 @@ El router está en `src/router.tsx`; `vercel.json` redirige todas las rutas a `i
 - Métricas: están ocultas (`showMetrics: false`). Activarlas solo con permiso de Farmu.
 - Capturas: usar datos de prueba (sin nombres de clientes, emails ni teléfonos reales).
 
-## Deploy: Vercel + dev.ar
+## Deploy: GitHub Pages + dev.ar
 
-dev.ar admite **un solo registro DNS** (A o CNAME) y no tiene proxy, así que el TLS lo pone Vercel.
+dev.ar admite un solo registro DNS (A o CNAME) y no tiene proxy: el certificado HTTPS lo emite GitHub Pages.
 
-1. Subir el proyecto a GitHub e importarlo en [vercel.com](https://vercel.com) (detecta Vite solo: build `npm run build`, output `dist`).
-2. En Vercel → Project → Settings → Domains → agregar `matiaswyso.dev.ar`.
-3. En [home.dev.ar/dashboard](https://home.dev.ar/dashboard) cargar un **CNAME** con el valor que muestra Vercel
-   (normalmente `cname.vercel-dns.com`), **sin** `https://` ni barras.
-4. Si Vercel pide verificación, pegar el código en el campo que aparece en el panel de dev.ar
-   (arma el TXT `_vercel` solo y lo borra a las 24 h).
-5. Esperar a que Vercel marque el dominio como válido; el certificado HTTPS se emite automáticamente.
+1. El repo tiene que ser **público** (GitHub Pages gratis no publica repos privados).
+2. GitHub → repo → **Settings → Pages** → Source: **GitHub Actions**.
+3. Cada push a `main` corre `.github/workflows/deploy.yml` (build + publicación). Se puede ver en la pestaña **Actions**.
+4. En **Settings → Pages → Custom domain** poner `matiaswyso.dev.ar` y guardar.
+5. En [home.dev.ar/dashboard](https://home.dev.ar/dashboard) cargar el CNAME `matiaswyso.github.io` (sin `https://` ni barras).
+6. Cuando GitHub termine de emitir el certificado, activar **Enforce HTTPS** y tocar "Verificar ahora" en dev.ar.
 
-Si el espacio tenía una redirección heredada, hay que eliminarla antes de cargar el CNAME (no pueden convivir).
-Recordá confirmar el espacio cada 3 meses por mail.
+`scripts/spa-routes.mjs` copia `index.html` a cada ruta de caso y a `404.html`, para que `/proyectos/<slug>` funcione al entrar directo.
+`vercel.json` queda por si en algún momento se vuelve a Vercel.
+
+Recordá confirmar el espacio de dev.ar cada 3 meses por mail.
