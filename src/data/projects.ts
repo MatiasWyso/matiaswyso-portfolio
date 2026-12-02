@@ -1,5 +1,4 @@
 import type { MediaItem, Project } from './types'
-import { site } from './site'
 
 /** Helper: placeholder until you drop the real file in public/media/<slug>/ and set `src`. */
 const img = (placeholder: string, alt: string, src?: string): MediaItem => ({ kind: 'image', placeholder, alt, src })
@@ -10,8 +9,6 @@ const vid = (placeholder: string, alt: string, src?: string, poster?: string): M
   src,
   poster,
 })
-
-const designFact = { label: 'Diseño UX/UI', value: `${site.designerCredit.name} ↗`, href: site.designerCredit.url }
 
 export const projects: Project[] = [
   {
@@ -28,7 +25,6 @@ export const projects: Project[] = [
       { label: 'Período', value: '2025 — hoy' },
       { label: 'Plataforma', value: 'Web responsive' },
       { label: 'Equipo', value: 'Producto, diseño y tech' },
-      designFact,
     ],
     context:
       'Para reponer stock, una droguería tenía que entrar al sitio de cada proveedor, buscar producto por producto, comparar precios a mano y cumplir un pedido mínimo con cada uno. El marketplace reúne todas las ofertas en un solo catálogo y un solo carrito.',
@@ -106,7 +102,6 @@ export const projects: Project[] = [
       { label: 'Período', value: '2025 — hoy' },
       { label: 'Plataforma', value: 'Web · desktop y móvil' },
       { label: 'Equipo', value: 'Producto, diseño y tech' },
-      designFact,
     ],
     context:
       'Los distribuidores manejaban productos, inventario y órdenes con procesos propios, planillas y llamadas. Eso generaba demoras, errores de precio o stock y poca trazabilidad de cada pedido.',
@@ -171,7 +166,6 @@ export const projects: Project[] = [
       { label: 'Período', value: '2025 — hoy' },
       { label: 'Plataforma', value: 'Android · APK' },
       { label: 'Equipo', value: 'Producto, diseño y tech' },
-      designFact,
     ],
     context:
       'A medida que crecía el marketplace, recepción, bodega y entregas llevaban su trabajo en planillas separadas. La app le da al repartidor la ruta y el estado de cada pedido, y al equipo de operaciones la trazabilidad hasta la droguería.',

@@ -10,10 +10,6 @@ export const site = {
   cvUrl: '/cv/Matias-Wysoczanski-CV.pdf',
   linkedin: 'https://www.linkedin.com/in/matias-wysoczanski/',
   github: 'https://github.com/matiaswyso',
-  designerCredit: {
-    name: 'Tatiana Herrera',
-    url: 'https://tatianaherrera.vercel.app/',
-  },
 }
 
 export const formerJobs = [
@@ -36,10 +32,36 @@ export const stackGroups = [
   { label: 'Calidad e IA', lines: ['Vitest · Testing Library · MSW', 'Claude Code con validación manual'] },
 ]
 
-export const timeline = [
+export const experience = [
   { period: '2025 — hoy', title: 'Farmu', detail: 'Frontend & Mobile Developer', place: 'Colombia · Remoto' },
-  { period: '2024 — 2025', title: 'FlexWork LATAM', detail: 'Frontend Developer', place: 'Perú · Remoto' },
+  { period: '2024 — 2025', title: 'FlexWork LATAM', detail: 'Software Developer', place: 'Perú · Remoto' },
   { period: '2023 — 2024', title: 'No Country', detail: 'Frontend Developer', place: 'Argentina · Remoto' },
-  { period: '2023 — 2024', title: 'UTN / UNTREF', detail: 'Especialización en Desarrollo Full Stack' },
-  { period: '2021 — 2023', title: 'Coderhouse', detail: 'Desarrollo Full Stack' },
+]
+
+/** Official sites, linked from each certificate's institution badge. */
+export const institutions: Record<string, string> = {
+  Coderhouse: 'https://www.coderhouse.com',
+  UNTREF: 'https://www.untref.edu.ar',
+  UTN: 'https://www.utn.edu.ar',
+}
+
+export interface Certificate {
+  date: string
+  title: string
+  issuer: string
+  /** Duration, optional. */
+  detail?: string
+  /** Image in public/certificados/ (without the DNI). */
+  image: string
+}
+
+/** Newest first. */
+export const education: Certificate[] = [
+  { date: 'Nov 2023', title: 'Desarrollador Web con React JS', issuer: 'UTN', image: '/certificados/utn-react.webp' },
+  { date: 'Sep 2023', title: 'Desarrollador Backend (Node.js, MongoDB, MySQL)', issuer: 'UNTREF', detail: '50 h', image: '/certificados/untref-backend.webp' },
+  { date: 'Jul 2023', title: 'Desarrollador Node.js', issuer: 'UNTREF', detail: '50 h', image: '/certificados/untref-nodejs.webp' },
+  { date: 'Jun 2023', title: 'Programación Backend', issuer: 'Coderhouse', detail: '94 h', image: '/certificados/coderhouse-backend.webp' },
+  { date: 'Oct 2022', title: 'React JS', issuer: 'Coderhouse', detail: '28 h', image: '/certificados/coderhouse-react.webp' },
+  { date: 'Ago 2022', title: 'JavaScript', issuer: 'Coderhouse', detail: '34 h', image: '/certificados/coderhouse-javascript.webp' },
+  { date: 'Jun 2022', title: 'Desarrollo Web', issuer: 'Coderhouse', detail: '38 h', image: '/certificados/coderhouse-desarrollo-web.webp' },
 ]

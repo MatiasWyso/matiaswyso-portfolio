@@ -1,13 +1,18 @@
+import { useState } from 'react'
+import { CertificateViewer } from '../components/CertificateViewer'
+import { EmailRow } from '../components/EmailRow'
 import { DottedArcs } from '../components/DottedArcs'
 import { Footer } from '../components/Footer'
 import { Media } from '../components/Media'
 import { MenuHeader } from '../components/MenuHeader'
 import { Nav } from '../components/Nav'
 import { projects } from '../data/projects'
-import { formerJobs, site, stackGroups, timeline } from '../data/site'
+import { education, experience, formerJobs, institutions, site, stackGroups } from '../data/site'
 import { Link } from '../router'
 
 export function Home() {
+  const [cert, setCert] = useState<number | null>(null)
+
   return (
     <>
       <section className="band band--tan hero" aria-labelledby="hero-title">
@@ -97,20 +102,52 @@ export function Home() {
           <div className="wrap">
             <h2 id="trayectoria-title" className="h2">Trayectoria</h2>
             <p className="lead">Desde 2023, siempre en equipos remotos de LATAM.</p>
-            <ol className="grid-dotted">
-              {timeline.map((t) => (
-                <li key={t.title} className="grid-dotted__cell">
-                  <span className="cell-year">{t.period}</span>
-                  <h3 className="cell-title">{t.title}</h3>
-                  <p className="cell-detail">{t.detail}</p>
-                  {t.place ? <p className="cell-place">{t.place}</p> : null}
-                </li>
-              ))}
-              <li className="grid-dotted__cell grid-dotted__cell--letters" aria-hidden="true">
-                <span>M</span>
-                <span>W</span>
-              </li>
-            </ol>
+
+            <div className="subsection">
+              <MenuHeader>Experiencia</MenuHeader>
+              <ol className="grid-dotted">
+                {experience.map((t) => (
+                  <li key={t.title} className="grid-dotted__cell">
+                    <span className="cell-year">{t.period}</span>
+                    <h3 className="cell-title">{t.title}</h3>
+                    <p className="cell-detail">{t.detail}</p>
+                    <p className="cell-place">{t.place}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <details className="subsection collapse" id="certificaciones">
+              <summary className="menu-header">
+                <h3>Certificaciones</h3>
+                <span className="collapse__hint">
+                  {education.length} · <span className="collapse__open">Ver</span>
+                  <span className="collapse__close">Ocultar</span>
+                  <span className="collapse__icon" aria-hidden="true" />
+                </span>
+              </summary>
+              <ol className="certs">
+                {education.map((c, i) => (
+                  <li key={c.image} className="cert">
+                    <span className="cert__date">{c.date}</span>
+                    <span className="cert__body">
+                      <button className="cert__title" onClick={() => setCert(i)}>
+                        {c.title}
+                      </button>
+                      <span className="cert__meta">
+                        <a className="badge" href={institutions[c.issuer]} target="_blank" rel="noreferrer" aria-label={`${c.issuer}: sitio oficial`}>
+                          {c.issuer} ↗
+                        </a>
+                        {c.detail ? <span>{c.detail}</span> : null}
+                      </span>
+                    </span>
+                    <button className="cert__cta" onClick={() => setCert(i)} aria-label={`Ver certificado: ${c.title}`}>
+                      Ver certificado →
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </details>
           </div>
         </section>
 
@@ -120,7 +157,7 @@ export function Home() {
               <h2 id="contacto-title" className="h2 h2--xl">Hablemos</h2>
             </div>
             <ul className="contact__list">
-              <li><a href={`mailto:${site.email}`}><span>Email</span><span>{site.email}</span></a></li>
+              <EmailRow email={site.email} />
               <li><a href={site.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><span>↗</span></a></li>
               <li><a href={site.github} target="_blank" rel="noreferrer"><span>GitHub</span><span>↗</span></a></li>
               <li><a href={site.cvUrl} target="_blank" rel="noreferrer"><span>Currículum</span><span>Descargar ↓</span></a></li>
@@ -131,6 +168,7 @@ export function Home() {
           </div>
         </section>
       </main>
+      <CertificateViewer items={education} index={cert} onChange={setCert} />
     </>
   )
 }
